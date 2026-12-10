@@ -250,7 +250,7 @@ const router = createRouter({
         },
         {
           path: 'student/home',
-          component: () => import('../views/workspace/WorkspaceView.vue'),
+          component: () => import('../views/dashboard/StudentDashboardView.vue'),
           meta: {
             requiresAuth: true,
             roles: ['STUDENT'],
@@ -313,7 +313,7 @@ const router = createRouter({
         },
         {
           path: 'parent/home',
-          component: () => import('../views/workspace/WorkspaceView.vue'),
+          component: () => import('../views/dashboard/ParentDashboardView.vue'),
           meta: {
             requiresAuth: true,
             roles: ['PARENT'],

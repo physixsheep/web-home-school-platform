@@ -1713,6 +1713,43 @@ try {
     if ($studentDashboardStatus -ne 403) {
         throw "A student accessed the administrator dashboard."
     }
+    $studentPersonalDashboard = Invoke-RestMethod `
+        -Method Get `
+        -Uri "$baseUrl/api/dashboard/student" `
+        -Headers @{ Authorization = "Bearer $studentToken" }
+    $studentPersonalDashboardFailed = (
+        $studentPersonalDashboard.data.studentId -ne 1 -or
+        $studentPersonalDashboard.data.pendingLeaveCount -lt 1
+    )
+    if ($studentPersonalDashboardFailed) {
+        throw "Student personal dashboard statistics were incorrect."
+    }
+    $parentPersonalDashboard = Invoke-RestMethod `
+        -Method Get `
+        -Uri "$baseUrl/api/dashboard/parent?studentId=1" `
+        -Headers @{ Authorization = "Bearer $parentToken" }
+    $parentPersonalDashboardFailed = (
+        $parentPersonalDashboard.data.childrenCount -ne 1 -or
+        $parentPersonalDashboard.data.selectedStudentId -ne 1
+    )
+    if ($parentPersonalDashboardFailed) {
+        throw "Parent personal dashboard statistics were incorrect."
+    }
+    $studentParentDashboardStatus = Get-HttpStatus {
+        Invoke-RestMethod `
+            -Method Get `
+            -Uri "$baseUrl/api/dashboard/parent?studentId=1" `
+            -Headers @{ Authorization = "Bearer $studentToken" }
+    }
+    $parentStudentDashboardStatus = Get-HttpStatus {
+        Invoke-RestMethod `
+            -Method Get `
+            -Uri "$baseUrl/api/dashboard/student" `
+            -Headers @{ Authorization = "Bearer $parentToken" }
+    }
+    if ($studentParentDashboardStatus -ne 403 -or $parentStudentDashboardStatus -ne 403) {
+        throw "Personal dashboard role isolation failed."
+    }
     $operationLogs = Invoke-RestMethod `
         -Method Get `
         -Uri "$baseUrl/api/admin/operation-logs?page=1&size=50" `
@@ -1808,6 +1845,9 @@ try {
         AdminDashboardStatistics = "PASS"
         TeacherDashboardStatistics = "PASS"
         DashboardAuthorization = "PASS"
+        StudentPersonalDashboard = "PASS"
+        ParentPersonalDashboard = "PASS"
+        PersonalDashboardAuthorization = "PASS"
         OperationLogAudit = "PASS"
         OperationLogAuthorization = "PASS"
         DatabaseInitialization = "PASS"

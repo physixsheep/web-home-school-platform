@@ -55,11 +55,6 @@ async function submit() {
           面向高中学校的管理者、教师、学生与家长，统一承载通知、学业、
           请假、成长档案与家校沟通。
         </p>
-        <div class="feature-row">
-          <span>统一身份</span>
-          <span>数据隔离</span>
-          <span>成长留痕</span>
-        </div>
       </div>
       <div class="brand-orbit orbit-one" />
       <div class="brand-orbit orbit-two" />
@@ -67,9 +62,9 @@ async function submit() {
 
     <section class="form-panel">
       <div class="form-shell">
-        <div class="mobile-brand">家校协同智慧互通平台</div>
+        <div class="mobile-brand">家校通</div>
         <p class="form-kicker">欢迎回来</p>
-        <h2>登录校园协同平台</h2>
+        <h2>登录家校通</h2>
         <p class="form-hint">请使用学校分配的账号登录</p>
 
         <ElForm
@@ -109,12 +104,8 @@ async function submit() {
           </ElButton>
         </ElForm>
 
-        <div class="security-note">
-          <span class="security-dot" />
-          登录凭据通过加密连接提交，账号状态与角色由后端实时校验。
-        </div>
       </div>
-      <footer>高中家校协同智慧互通平台 · 基础框架阶段</footer>
+      <footer>家校通</footer>
     </section>
   </main>
 </template>
@@ -178,21 +169,6 @@ h1 {
   color: rgba(255, 255, 255, 0.82);
   font-size: 17px;
   line-height: 1.9;
-}
-
-.feature-row {
-  display: flex;
-  gap: 14px;
-  margin-top: 54px;
-}
-
-.feature-row span {
-  padding: 10px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  font-size: 14px;
-  backdrop-filter: blur(8px);
 }
 
 .brand-orbit {
@@ -284,25 +260,6 @@ h2 {
   box-shadow: 0 12px 24px rgba(36, 103, 196, 0.24);
   font-size: 16px;
   font-weight: 700;
-}
-
-.security-note {
-  display: flex;
-  gap: 10px;
-  margin-top: 36px;
-  color: #7c899d;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.security-dot {
-  flex: 0 0 auto;
-  width: 8px;
-  height: 8px;
-  margin-top: 7px;
-  border-radius: 50%;
-  background: #32a071;
-  box-shadow: 0 0 0 5px rgba(50, 160, 113, 0.1);
 }
 
 footer {

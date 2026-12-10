@@ -33,3 +33,57 @@ export interface TeacherDashboard {
   classes: TeacherClassStat[]
 }
 
+export interface ScoreHighlight {
+  examId: number
+  examName: string
+  examDate: string
+  totalScore: number
+}
+
+export interface GrowthHighlight {
+  recordId: number
+  title: string
+  category: string
+  occurredAt: string
+}
+
+export interface ReplyHighlight {
+  messageId: number
+  subject: string
+  content: string
+  repliedAt: string
+}
+
+export interface LeaveHighlight {
+  leaveId: number
+  leaveType: string
+  status: string
+  startAt: string
+}
+
+export interface StudentDashboard {
+  studentId: number
+  studentName: string
+  studentNo: string
+  unreadNoticeCount: number
+  pendingAssignmentCount: number
+  pendingLeaveCount: number
+  latestScore?: ScoreHighlight
+  latestGrowth?: GrowthHighlight
+  latestTeacherReply?: ReplyHighlight
+}
+
+export interface ParentDashboard {
+  childrenCount: number
+  selectedStudentId?: number
+  selectedStudentName?: string
+  selectedStudentNo?: string
+  children: { id: number; label: string; secondary?: string }[]
+  unreadNoticeCount: number
+  pendingAssignmentCount: number
+  latestScore?: ScoreHighlight
+  latestLeave?: LeaveHighlight
+  latestGrowth?: GrowthHighlight
+  latestTeacherReply?: ReplyHighlight
+}
+

@@ -126,7 +126,7 @@ async function logout() {
       <div class="logo">
         <div class="logo-mark">HS</div>
         <div>
-          <strong>家校协同平台</strong>
+          <strong>家校通</strong>
           <span>智慧互通 · 成长共育</span>
         </div>
       </div>

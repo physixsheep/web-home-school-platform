@@ -1,5 +1,10 @@
 import { request } from './http'
-import type { AdminDashboard, TeacherDashboard } from '../types/dashboard'
+import type {
+  AdminDashboard,
+  ParentDashboard,
+  StudentDashboard,
+  TeacherDashboard,
+} from '../types/dashboard'
 
 export const dashboardApi = {
   admin() {
@@ -13,6 +18,21 @@ export const dashboardApi = {
     return request<TeacherDashboard>({
       method: 'get',
       url: '/dashboard/teacher',
+    })
+  },
+
+  student() {
+    return request<StudentDashboard>({
+      method: 'get',
+      url: '/dashboard/student',
+    })
+  },
+
+  parent(studentId?: number) {
+    return request<ParentDashboard>({
+      method: 'get',
+      url: '/dashboard/parent',
+      params: { studentId },
     })
   },
 }
