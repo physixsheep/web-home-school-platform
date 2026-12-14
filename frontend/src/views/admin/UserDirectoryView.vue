@@ -544,7 +544,7 @@ onMounted(async () => {
   place-items: center;
   border-radius: 10px;
   color: #fff;
-  background: linear-gradient(145deg, #1e5fbd, #4290ee);
+  background: var(--brand-primary);
   font-size: 13px;
   font-weight: 700;
 }

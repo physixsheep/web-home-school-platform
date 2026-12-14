@@ -14,6 +14,7 @@ import com.homeschool.platform.module.growth.entity.GrowthRecord;
 import com.homeschool.platform.module.growth.mapper.GrowthQueryMapper;
 import com.homeschool.platform.module.growth.mapper.GrowthRecordMapper;
 import com.homeschool.platform.module.growth.vo.GrowthVO;
+import com.homeschool.platform.module.notification.service.NotificationEventPublisher;
 import com.homeschool.platform.module.organization.entity.Student;
 import com.homeschool.platform.module.organization.entity.StudentClass;
 import com.homeschool.platform.module.organization.entity.Teacher;
@@ -36,18 +37,21 @@ public class GrowthService {
     private final GrowthAccessService accessService;
     private final FileAttachmentMapper attachmentMapper;
     private final FileAttachmentService attachmentService;
+    private final NotificationEventPublisher notificationPublisher;
 
     public GrowthService(
             GrowthRecordMapper growthMapper,
             GrowthQueryMapper queryMapper,
             GrowthAccessService accessService,
             FileAttachmentMapper attachmentMapper,
-            FileAttachmentService attachmentService) {
+            FileAttachmentService attachmentService,
+            NotificationEventPublisher notificationPublisher) {
         this.growthMapper = growthMapper;
         this.queryMapper = queryMapper;
         this.accessService = accessService;
         this.attachmentMapper = attachmentMapper;
         this.attachmentService = attachmentService;
+        this.notificationPublisher = notificationPublisher;
     }
 
     public PageResponse<GrowthVO> readablePage(
@@ -131,6 +135,7 @@ public class GrowthService {
         apply(record, request);
         growthMapper.insert(record);
         syncAttachments(record.getId(), principal.getUserId(), request.attachmentIds());
+        notificationPublisher.growthCreated(principal.getUserId(), record);
         return record.getId();
     }
 

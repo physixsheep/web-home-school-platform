@@ -14,9 +14,11 @@ import com.homeschool.platform.module.interaction.mapper.MessageQueryMapper;
 import com.homeschool.platform.module.interaction.mapper.MessageReplyMapper;
 import com.homeschool.platform.module.interaction.vo.MessageDetailVO;
 import com.homeschool.platform.module.interaction.vo.MessageVO;
+import com.homeschool.platform.module.notification.service.NotificationEventPublisher;
 import com.homeschool.platform.module.organization.entity.Student;
 import com.homeschool.platform.module.organization.entity.StudentClass;
 import com.homeschool.platform.module.organization.entity.Teacher;
+import com.homeschool.platform.module.organization.mapper.TeacherMapper;
 import com.homeschool.platform.module.organization.vo.EntityOptionVO;
 import com.homeschool.platform.security.UserPrincipal;
 import org.springframework.stereotype.Service;
@@ -34,16 +36,22 @@ public class MessageService {
     private final MessageReplyMapper replyMapper;
     private final MessageQueryMapper queryMapper;
     private final MessageAccessService accessService;
+    private final TeacherMapper teacherMapper;
+    private final NotificationEventPublisher notificationPublisher;
 
     public MessageService(
             InteractionMessageMapper messageMapper,
             MessageReplyMapper replyMapper,
             MessageQueryMapper queryMapper,
-            MessageAccessService accessService) {
+            MessageAccessService accessService,
+            TeacherMapper teacherMapper,
+            NotificationEventPublisher notificationPublisher) {
         this.messageMapper = messageMapper;
         this.replyMapper = replyMapper;
         this.queryMapper = queryMapper;
         this.accessService = accessService;
+        this.teacherMapper = teacherMapper;
+        this.notificationPublisher = notificationPublisher;
     }
 
     public PageResponse<MessageVO> minePage(MessageQuery query, UserPrincipal principal) {
@@ -141,6 +149,7 @@ public class MessageService {
             throw new BusinessException(409, "留言会话已关闭");
         }
         String replierRole;
+        Long notificationTargetUserId;
         if (principal.getRoles().contains(RoleCodes.TEACHER)) {
             Teacher teacher = accessService.requireTeacher(principal);
             if (!teacher.getId().equals(message.getReceiverTeacherId())) {
@@ -148,9 +157,12 @@ public class MessageService {
             }
             replierRole = RoleCodes.TEACHER;
             message.setStatus("REPLIED");
+            notificationTargetUserId = message.getSenderUserId();
         } else if (message.getSenderUserId().equals(principal.getUserId())) {
             replierRole = message.getSenderRole();
             message.setStatus("UNREAD");
+            Teacher receiver = teacherMapper.selectById(message.getReceiverTeacherId());
+            notificationTargetUserId = receiver == null ? null : receiver.getUserId();
         } else {
             throw new BusinessException(403, "没有权限回复该留言");
         }
@@ -165,6 +177,13 @@ public class MessageService {
                 ? LocalDateTime.now()
                 : reply.getCreatedAt());
         messageMapper.updateById(message);
+        if (notificationTargetUserId != null) {
+            notificationPublisher.messageReplied(
+                    principal.getUserId(),
+                    message,
+                    notificationTargetUserId,
+                    request.content().trim());
+        }
     }
 
     @Transactional

@@ -15,6 +15,7 @@ import com.homeschool.platform.module.leave.entity.LeaveRequest;
 import com.homeschool.platform.module.leave.mapper.LeaveQueryMapper;
 import com.homeschool.platform.module.leave.mapper.LeaveRequestMapper;
 import com.homeschool.platform.module.leave.vo.LeaveVO;
+import com.homeschool.platform.module.notification.service.NotificationEventPublisher;
 import com.homeschool.platform.module.organization.entity.Student;
 import com.homeschool.platform.module.organization.entity.StudentClass;
 import com.homeschool.platform.module.organization.entity.Teacher;
@@ -38,6 +39,7 @@ public class LeaveService {
     private final StudentClassMapper studentClassMapper;
     private final FileAttachmentMapper attachmentMapper;
     private final FileAttachmentService attachmentService;
+    private final NotificationEventPublisher notificationPublisher;
 
     public LeaveService(
             LeaveRequestMapper leaveMapper,
@@ -45,13 +47,15 @@ public class LeaveService {
             LeaveAccessService accessService,
             StudentClassMapper studentClassMapper,
             FileAttachmentMapper attachmentMapper,
-            FileAttachmentService attachmentService) {
+            FileAttachmentService attachmentService,
+            NotificationEventPublisher notificationPublisher) {
         this.leaveMapper = leaveMapper;
         this.queryMapper = queryMapper;
         this.accessService = accessService;
         this.studentClassMapper = studentClassMapper;
         this.attachmentMapper = attachmentMapper;
         this.attachmentService = attachmentService;
+        this.notificationPublisher = notificationPublisher;
     }
 
     public PageResponse<LeaveVO> page(LeaveQuery query, UserPrincipal principal) {
@@ -145,6 +149,7 @@ public class LeaveService {
         leave.setVersion(0);
         leaveMapper.insert(leave);
         syncAttachments(leave.getId(), principal.getUserId(), request.attachmentIds());
+        notificationPublisher.leaveSubmitted(principal.getUserId(), leave);
         return leave.getId();
     }
 
@@ -186,6 +191,11 @@ public class LeaveService {
         if (updated == 0) {
             throw new BusinessException(409, "请假状态已变化，请刷新后重试");
         }
+        leave.setStatus(request.decision());
+        notificationPublisher.leaveDecided(
+                principal.getUserId(),
+                leave,
+                request.decision());
     }
 
     private void syncAttachments(Long leaveId, Long uploaderId, List<Long> requestedIds) {

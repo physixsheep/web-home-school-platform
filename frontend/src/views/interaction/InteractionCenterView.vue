@@ -365,7 +365,7 @@ onMounted(async () => {
 }
 
 .message-row:hover {
-  background: #f8fbff;
+  background: var(--brand-soft);
 }
 
 .teacher-avatar {
@@ -376,7 +376,7 @@ onMounted(async () => {
   place-items: center;
   border-radius: 12px;
   color: #fff;
-  background: linear-gradient(145deg, #2768c7, #52a0f4);
+  background: var(--brand-primary);
   font-weight: 700;
 }
 
@@ -458,14 +458,14 @@ onMounted(async () => {
   align-self: flex-end;
   border-radius: 14px 4px 14px 14px;
   color: #fff;
-  background: linear-gradient(135deg, #2467c4, #3b88e4);
+  background: var(--brand-primary);
 }
 
 .bubble.teacher {
   align-self: flex-end;
   border-radius: 14px 4px 14px 14px;
   color: #fff;
-  background: linear-gradient(135deg, #2467c4, #3b88e4);
+  background: var(--brand-primary);
 }
 
 .bubble span,

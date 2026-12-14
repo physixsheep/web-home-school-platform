@@ -17,6 +17,7 @@ import com.homeschool.platform.module.notice.mapper.NoticeReadMapper;
 import com.homeschool.platform.module.notice.vo.NoticeOptionsVO;
 import com.homeschool.platform.module.notice.vo.NoticeReaderVO;
 import com.homeschool.platform.module.notice.vo.NoticeVO;
+import com.homeschool.platform.module.notification.service.NotificationEventPublisher;
 import com.homeschool.platform.module.organization.entity.Grade;
 import com.homeschool.platform.module.organization.entity.SchoolClass;
 import com.homeschool.platform.module.organization.entity.Teacher;
@@ -50,6 +51,7 @@ public class NoticeService {
     private final TeacherClassMapper teacherClassMapper;
     private final GradeMapper gradeMapper;
     private final SchoolClassMapper schoolClassMapper;
+    private final NotificationEventPublisher notificationPublisher;
 
     public NoticeService(
             NoticeMapper noticeMapper,
@@ -62,7 +64,8 @@ public class NoticeService {
             TeacherMapper teacherMapper,
             TeacherClassMapper teacherClassMapper,
             GradeMapper gradeMapper,
-            SchoolClassMapper schoolClassMapper) {
+            SchoolClassMapper schoolClassMapper,
+            NotificationEventPublisher notificationPublisher) {
         this.noticeMapper = noticeMapper;
         this.noticeReadMapper = noticeReadMapper;
         this.noticeQueryMapper = noticeQueryMapper;
@@ -74,6 +77,7 @@ public class NoticeService {
         this.teacherClassMapper = teacherClassMapper;
         this.gradeMapper = gradeMapper;
         this.schoolClassMapper = schoolClassMapper;
+        this.notificationPublisher = notificationPublisher;
     }
 
     public PageResponse<NoticeVO> readablePage(NoticeQuery query, UserPrincipal principal) {
@@ -156,6 +160,7 @@ public class NoticeService {
         notice.setStatus("PUBLISHED");
         notice.setPublishedAt(LocalDateTime.now());
         noticeMapper.updateById(notice);
+        notificationPublisher.noticePublished(principal.getUserId(), notice);
     }
 
     @Transactional

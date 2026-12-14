@@ -37,11 +37,16 @@ const axisStyle = {
   splitLine: { lineStyle: { color: '#edf2f8' } },
 }
 
+function themeColor(name: string, fallback: string) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
+}
+
 function renderLine() {
   if (!lineChart) {
     return
   }
   const option: EChartsCoreOption = {
+    color: [themeColor('--brand-primary', '#1f5fbf')],
     tooltip: { trigger: 'axis' },
     grid: { top: 28, left: 42, right: 18, bottom: 36 },
     xAxis: {
@@ -60,21 +65,9 @@ function renderLine() {
         smooth: true,
         symbolSize: 8,
         data: props.trends.map((item) => Number(item.totalScore)),
-        lineStyle: { width: 3, color: '#2876dc' },
-        itemStyle: { color: '#2876dc' },
-        areaStyle: {
-          color: {
-            type: 'linear',
-            x: 0,
-            y: 0,
-            x2: 0,
-            y2: 1,
-            colorStops: [
-              { offset: 0, color: 'rgba(40,118,220,.24)' },
-              { offset: 1, color: 'rgba(40,118,220,.02)' },
-            ],
-          },
-        },
+        lineStyle: { width: 3, color: themeColor('--brand-primary', '#1f5fbf') },
+        itemStyle: { color: themeColor('--brand-primary', '#1f5fbf') },
+        areaStyle: { color: themeColor('--brand-soft', '#eaf2fd') },
       },
     ],
   }
@@ -86,6 +79,7 @@ function renderBar() {
     return
   }
   const option: EChartsCoreOption = {
+    color: [themeColor('--brand-primary', '#1f5fbf')],
     tooltip: { trigger: 'axis' },
     grid: { top: 28, left: 42, right: 18, bottom: 36 },
     xAxis: {
@@ -107,17 +101,7 @@ function renderBar() {
         ),
         itemStyle: {
           borderRadius: [8, 8, 2, 2],
-          color: {
-            type: 'linear',
-            x: 0,
-            y: 0,
-            x2: 0,
-            y2: 1,
-            colorStops: [
-              { offset: 0, color: '#4b91ef' },
-              { offset: 1, color: '#1e5fbd' },
-            ],
-          },
+          color: themeColor('--brand-primary', '#1f5fbf'),
         },
       },
     ],

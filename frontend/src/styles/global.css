@@ -1,11 +1,77 @@
 :root {
+  --brand-primary: #1f5fbf;
+  --brand-primary-dark: #174b9a;
+  --brand-primary-light: #5b8ed5;
+  --brand-soft: #eaf2fd;
+  --brand-soft-strong: #dbe9fb;
+  --brand-sidebar: #123a78;
+  --brand-page-bg: #f4f7fb;
+  --brand-surface: #ffffff;
+  --el-color-primary: #1f5fbf;
+  --el-color-primary-light-3: #5b8ed5;
+  --el-color-primary-light-5: #8fb1df;
+  --el-color-primary-light-7: #bfd3ee;
+  --el-color-primary-light-8: #d2e1f4;
+  --el-color-primary-light-9: #eaf2fd;
+  --el-color-primary-dark-2: #174b9a;
   font-family:
     Inter, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial,
     sans-serif;
   color: #14213d;
-  background: #f4f7fc;
+  background: var(--brand-page-bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+}
+
+html[data-role-theme="TEACHER"] {
+  --brand-primary: #147d70;
+  --brand-primary-dark: #10655b;
+  --brand-primary-light: #4ca192;
+  --brand-soft: #e8f6f2;
+  --brand-soft-strong: #d2eee7;
+  --brand-sidebar: #0f5e55;
+  --brand-page-bg: #f2f8f6;
+  --el-color-primary: #147d70;
+  --el-color-primary-light-3: #4ca192;
+  --el-color-primary-light-5: #89c0b7;
+  --el-color-primary-light-7: #badfd8;
+  --el-color-primary-light-8: #d0e9e4;
+  --el-color-primary-light-9: #e8f6f2;
+  --el-color-primary-dark-2: #10655b;
+}
+
+html[data-role-theme="STUDENT"] {
+  --brand-primary: #c57618;
+  --brand-primary-dark: #9e5e13;
+  --brand-primary-light: #d89a52;
+  --brand-soft: #fff4e5;
+  --brand-soft-strong: #fce8cd;
+  --brand-sidebar: #8f5a18;
+  --brand-page-bg: #fbf7f1;
+  --el-color-primary: #c57618;
+  --el-color-primary-light-3: #d89a52;
+  --el-color-primary-light-5: #e3b98b;
+  --el-color-primary-light-7: #eed7b9;
+  --el-color-primary-light-8: #f3e3d0;
+  --el-color-primary-light-9: #fff4e5;
+  --el-color-primary-dark-2: #9e5e13;
+}
+
+html[data-role-theme="PARENT"] {
+  --brand-primary: #6655b7;
+  --brand-primary-dark: #514493;
+  --brand-primary-light: #917fd1;
+  --brand-soft: #f1eefc;
+  --brand-soft-strong: #e3ddf7;
+  --brand-sidebar: #4f428d;
+  --brand-page-bg: #f7f5fc;
+  --el-color-primary: #6655b7;
+  --el-color-primary-light-3: #917fd1;
+  --el-color-primary-light-5: #b2a4dd;
+  --el-color-primary-light-7: #d0c8eb;
+  --el-color-primary-light-8: #e3ddf7;
+  --el-color-primary-light-9: #f1eefc;
+  --el-color-primary-dark-2: #514493;
 }
 
 * {
@@ -22,7 +88,7 @@ body,
 
 body {
   min-height: 100vh;
-  background: #f4f7fc;
+  background: var(--brand-page-bg);
 }
 
 button,
@@ -75,7 +141,7 @@ a {
   gap: 12px;
   padding: 20px 22px;
   border-bottom: 1px solid #eef2f7;
-  background: #fbfcff;
+  background: var(--brand-soft);
 }
 
 .filter-bar .el-input {
@@ -112,8 +178,8 @@ a {
   min-height: 25px;
   padding: 0 9px;
   border-radius: 999px;
-  color: #2463b8;
-  background: #edf4ff;
+  color: var(--brand-primary);
+  background: var(--brand-soft);
   font-size: 12px;
   font-weight: 600;
 }

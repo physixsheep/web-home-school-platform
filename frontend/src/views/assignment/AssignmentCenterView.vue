@@ -446,7 +446,7 @@ onMounted(async () => {
 }
 
 .assignment-item:hover {
-  background: #f8fbff;
+  background: var(--brand-soft);
 }
 
 .subject-block {
@@ -457,8 +457,8 @@ onMounted(async () => {
   place-content: center;
   justify-items: center;
   border-radius: 14px;
-  color: #215eb7;
-  background: linear-gradient(145deg, #edf5ff, #dfeeff);
+  color: var(--brand-primary);
+  background: var(--brand-soft);
 }
 
 .subject-block span {
@@ -569,8 +569,8 @@ onMounted(async () => {
   padding: 12px 14px;
   border: 1px solid #dce6f4;
   border-radius: 10px;
-  color: #285da9;
-  background: #f7faff;
+  color: var(--brand-primary);
+  background: var(--brand-soft);
   cursor: pointer;
 }
 
@@ -597,7 +597,7 @@ onMounted(async () => {
   margin-top: 18px;
   padding: 18px;
   border-radius: 12px;
-  background: #f3f8ff;
+  background: var(--brand-soft);
 }
 
 .grade-result div {
@@ -610,7 +610,7 @@ onMounted(async () => {
 }
 
 .grade-result strong {
-  color: #1d63c3;
+  color: var(--brand-primary);
   font-size: 22px;
 }
 

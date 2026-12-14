@@ -192,7 +192,7 @@ onMounted(loadData)
 }
 
 .notice-item:hover {
-  background: #f8fbff;
+  background: var(--brand-soft);
 }
 
 .unread-dot {
@@ -201,8 +201,8 @@ onMounted(loadData)
   flex: 0 0 auto;
   margin-top: 8px;
   border-radius: 50%;
-  background: #2d79df;
-  box-shadow: 0 0 0 5px rgba(45, 121, 223, 0.1);
+  background: var(--brand-primary);
+  box-shadow: 0 0 0 5px var(--brand-soft-strong);
 }
 
 .unread-dot.read {
@@ -298,8 +298,8 @@ onMounted(loadData)
   padding: 13px 15px;
   border: 1px solid #dce6f4;
   border-radius: 10px;
-  color: #285da9;
-  background: #f7faff;
+  color: var(--brand-primary);
+  background: var(--brand-soft);
   cursor: pointer;
 }
 

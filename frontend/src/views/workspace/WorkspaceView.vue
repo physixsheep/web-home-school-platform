@@ -147,9 +147,7 @@ async function refreshIdentity() {
   padding: 38px 42px;
   border-radius: 18px;
   color: #fff;
-  background:
-    radial-gradient(circle at 92% 4%, rgba(106, 178, 255, 0.55), transparent 34%),
-    linear-gradient(112deg, #0c3679, #1766c8 64%, #3284e7);
+  background: var(--brand-primary-dark);
   box-shadow: 0 20px 44px rgba(18, 71, 148, 0.18);
 }
 
@@ -298,7 +296,7 @@ async function refreshIdentity() {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  background: linear-gradient(150deg, #f8fbff, #edf5ff);
+  background: var(--brand-soft);
 }
 
 .next-panel span {

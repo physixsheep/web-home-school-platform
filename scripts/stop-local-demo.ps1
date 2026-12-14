@@ -18,6 +18,16 @@ foreach ($processId in @($state.frontendPid, $state.backendPid)) {
     }
 }
 
+foreach ($port in @($state.frontendPort, $state.apiPort)) {
+    if (-not $port) {
+        continue
+    }
+    $listeners = Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue
+    foreach ($listener in $listeners) {
+        Stop-Process -Id $listener.OwningProcess -Force -ErrorAction SilentlyContinue
+    }
+}
+
 if (Test-Path -LiteralPath $mysqladmin) {
     $previousPreference = $ErrorActionPreference
     try {

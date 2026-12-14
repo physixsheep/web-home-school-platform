@@ -454,6 +454,21 @@ try {
         if ($auditSchemaExitCode -ne 0) {
             throw "Failed to create operation log table."
         }
+
+        $notificationSchemaExitCode = Invoke-NativeCommand `
+            -FilePath $mysql `
+            -Arguments @(
+                "--protocol=TCP",
+                "--host=127.0.0.1",
+                "--port=$mysqlPort",
+                "--user=root",
+                "--default-character-set=utf8mb4",
+                "home_school_platform",
+                "--execute=source database/16_notification_schema.sql"
+            )
+        if ($notificationSchemaExitCode -ne 0) {
+            throw "Failed to create notification table."
+        }
     } finally {
         Pop-Location
     }
@@ -1774,6 +1789,107 @@ try {
         throw "A student accessed operation logs."
     }
 
+    $notificationTicket = Invoke-JsonPost `
+        -Uri "$baseUrl/api/notifications/ticket" `
+        -Token $studentToken `
+        -Body @{}
+    if (-not $notificationTicket.data.ticket) {
+        throw "Notification SSE ticket was not issued."
+    }
+    $sseLog = Join-Path $runRoot "student-sse.log"
+    $sseErrorLog = Join-Path $runRoot "student-sse-error.log"
+    $sseProcess = Start-Process `
+        -FilePath "curl.exe" `
+        -ArgumentList @(
+            "--silent",
+            "--no-buffer",
+            "--max-time",
+            "8",
+            "$baseUrl/api/notifications/stream?ticket=$($notificationTicket.data.ticket)"
+        ) `
+        -WindowStyle Hidden `
+        -RedirectStandardOutput $sseLog `
+        -RedirectStandardError $sseErrorLog `
+        -PassThru
+    Start-Sleep -Seconds 1
+
+    $sseNotice = Invoke-JsonPost `
+        -Uri "$baseUrl/api/notices" `
+        -Token $adminToken `
+        -Body @{
+            title = "SSE Smoke Notice $suffix"
+            content = "Realtime notification test."
+            scopeType = "CLASS"
+            classId = 1
+        }
+    Invoke-JsonPost `
+        -Uri "$baseUrl/api/notices/$($sseNotice.data.id)/publish" `
+        -Token $adminToken `
+        -Body @{} | Out-Null
+
+    $sseDeadline = (Get-Date).AddSeconds(6)
+    $sseReceived = $false
+    while ((Get-Date) -lt $sseDeadline -and -not $sseReceived) {
+        if (Test-Path -LiteralPath $sseLog) {
+            $sseReceived = Select-String `
+                -LiteralPath $sseLog `
+                -SimpleMatch "SSE Smoke Notice $suffix" `
+                -Quiet
+        }
+        if (-not $sseReceived) {
+            Start-Sleep -Milliseconds 300
+        }
+    }
+    if ($sseProcess -and -not $sseProcess.HasExited) {
+        Stop-Process -Id $sseProcess.Id -Force
+    }
+    if (-not $sseReceived) {
+        throw "Realtime SSE notification was not received."
+    }
+
+    $studentNotifications = Invoke-RestMethod `
+        -Method Get `
+        -Uri "$baseUrl/api/notifications?page=1&size=30" `
+        -Headers @{ Authorization = "Bearer $studentToken" }
+    if ($studentNotifications.data.total -lt 1) {
+        throw "Persisted notification list was empty."
+    }
+    $unreadBefore = Invoke-RestMethod `
+        -Method Get `
+        -Uri "$baseUrl/api/notifications/unread-count" `
+        -Headers @{ Authorization = "Bearer $studentToken" }
+    if ($unreadBefore.data.count -lt 1) {
+        throw "Unread notification count was empty."
+    }
+    $noticeNotification = $studentNotifications.data.records |
+        Where-Object { $_.content -eq "SSE Smoke Notice $suffix" } |
+        Select-Object -First 1
+    if (-not $noticeNotification) {
+        throw "Persisted realtime notification was not found."
+    }
+    Invoke-JsonPost `
+        -Uri "$baseUrl/api/notifications/$($noticeNotification.id)/read" `
+        -Token $studentToken `
+        -Body @{} | Out-Null
+    Invoke-JsonPost `
+        -Uri "$baseUrl/api/notifications/read-all" `
+        -Token $studentToken `
+        -Body @{} | Out-Null
+    $unreadAfter = Invoke-RestMethod `
+        -Method Get `
+        -Uri "$baseUrl/api/notifications/unread-count" `
+        -Headers @{ Authorization = "Bearer $studentToken" }
+    if ($unreadAfter.data.count -ne 0) {
+        throw "Mark-all-read did not clear unread notifications."
+    }
+    $parentNotifications = Invoke-RestMethod `
+        -Method Get `
+        -Uri "$baseUrl/api/notifications?page=1&size=20" `
+        -Headers @{ Authorization = "Bearer $parentToken" }
+    if ($parentNotifications.data.total -lt 1) {
+        throw "Parent did not receive notifications."
+    }
+
     Invoke-JsonPatch `
         -Uri "$baseUrl/api/admin/users/$($teacherUser.data.id)/status" `
         -Token $adminToken `
@@ -1850,6 +1966,9 @@ try {
         PersonalDashboardAuthorization = "PASS"
         OperationLogAudit = "PASS"
         OperationLogAuthorization = "PASS"
+        NotificationTicketAndSSE = "PASS"
+        NotificationPersistence = "PASS"
+        NotificationReadState = "PASS"
         DatabaseInitialization = "PASS"
         AdministratorAuthorization = "HTTP 403 for student PASS"
         DisabledAccount = "HTTP 401 PASS"

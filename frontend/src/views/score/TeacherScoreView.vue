@@ -283,7 +283,7 @@ onMounted(loadOptions)
   padding: 20px;
   border: 1px solid #e7ecf4;
   border-radius: 13px;
-  background: linear-gradient(145deg, #fff, #f6faff);
+  background: var(--brand-soft);
 }
 
 .stats-grid span,
@@ -298,7 +298,7 @@ onMounted(loadOptions)
 
 .stats-grid strong {
   margin-top: 8px;
-  color: #1d5fb9;
+  color: var(--brand-primary);
   font-size: 24px;
 }
 

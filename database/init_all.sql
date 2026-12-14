@@ -14,4 +14,5 @@ SOURCE database/12_growth_data.sql;
 SOURCE database/13_interaction_schema.sql;
 SOURCE database/14_interaction_data.sql;
 SOURCE database/15_operation_log_schema.sql;
+SOURCE database/16_notification_schema.sql;
 

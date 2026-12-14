@@ -101,6 +101,15 @@
 - 单机部署与 Nginx 示例
 - 全模块 MySQL 烟雾回归
 
+即时通知功能已完成：
+
+- 站内通知持久化和未读计数
+- 一次性 SSE 连接凭证
+- 顶部通知铃铛与实时消息列表
+- 通知、作业、请假、成长档案和留言回复实时提醒
+- SSE 断线自动重连和未读数量轮询降级
+- 账号禁用或 Token 失效后终止已建立的通知连接
+
 ## 环境要求
 
 | 组件 | 版本 |
@@ -295,6 +304,9 @@ pnpm --dir frontend build
 | GET | `/api/dashboard/admin` | 管理员 |
 | GET | `/api/dashboard/teacher` | 教师 |
 | GET | `/api/admin/operation-logs` | 管理员 |
+| GET/POST | `/api/notifications`、`/api/notifications/ticket` | 已登录 |
+| GET | `/api/notifications/stream` | 一次性 SSE 凭证 |
+| GET | `/api/notifications/unread-count` | 已登录 |
 
 完整接口可在 Swagger UI 中查看。
 
@@ -323,4 +335,5 @@ scripts/      本地开发脚本
 - [操作日志与审计](docs/15-操作日志与审计.md)
 - [部署说明](docs/16-部署说明.md)
 - [最终验收报告](docs/17-最终验收报告.md)
+- [即时通知功能开发与测试记录](docs/18-即时通知功能开发与测试记录.md)
 

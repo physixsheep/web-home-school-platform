@@ -579,11 +579,11 @@ onMounted(async () => {
   padding: 14px 16px;
   border-radius: 10px;
   color: #53647e;
-  background: #f4f8ff;
+  background: var(--brand-soft);
 }
 
 .reader-summary strong {
-  color: #2463b8;
+  color: var(--brand-primary);
 }
 </style>
 

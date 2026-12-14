@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 
 import { useAuthStore } from '../stores/auth'
+import { useNotificationStore } from '../stores/notification'
 import type { RoleCode } from '../types/auth'
+import NotificationBell from '../components/NotificationBell.vue'
 
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+const notifications = useNotificationStore()
 
 const roleNames: Record<RoleCode, string> = {
   ADMIN: '学校管理员',
@@ -100,9 +103,32 @@ const menuItems = computed(() => {
   return [{ path: homePath.value, label: pageTitle.value }]
 })
 
+watch(
+  currentRole,
+  (role) => {
+    if (role) {
+      document.documentElement.dataset.roleTheme = role
+    } else {
+      delete document.documentElement.dataset.roleTheme
+    }
+  },
+  { immediate: true },
+)
+
+onBeforeUnmount(() => {
+  notifications.disconnect()
+  delete document.documentElement.dataset.roleTheme
+})
+
+onMounted(async () => {
+  await notifications.refresh().catch(() => undefined)
+  await notifications.connect()
+  notifications.startPolling()
+})
+
 async function logout() {
   try {
-    await ElMessageBox.confirm('退出后当前账号已签发的 Token 将失效，是否继续？', '退出登录', {
+    await ElMessageBox.confirm('确定要退出登录吗？退出后需要重新登录。', '退出登录', {
       confirmButtonText: '退出',
       cancelButtonText: '取消',
       type: 'warning',
@@ -112,6 +138,8 @@ async function logout() {
   }
 
   try {
+    notifications.disconnect()
+    notifications.reset()
     await auth.logout()
     ElMessage.success('已安全退出')
   } finally {
@@ -162,6 +190,7 @@ async function logout() {
           <h1>{{ pageTitle }}</h1>
         </div>
         <div class="user-area">
+          <NotificationBell />
           <div class="user-avatar">
             {{ auth.user?.realName?.slice(0, 1) ?? '?' }}
           </div>
@@ -193,9 +222,7 @@ async function logout() {
   overflow-x: hidden;
   overflow-y: auto;
   color: #fff;
-  background:
-    radial-gradient(circle at 0 0, rgba(52, 124, 225, 0.55), transparent 40%),
-    linear-gradient(180deg, #0b326f 0%, #0e2857 100%);
+  background: var(--brand-sidebar);
 }
 
 .sidebar::after {
@@ -222,7 +249,7 @@ async function logout() {
   height: 42px;
   place-items: center;
   border-radius: 12px;
-  color: #0b326f;
+  color: var(--brand-primary-dark);
   background: #fff;
   font-size: 14px;
   font-weight: 800;
@@ -267,8 +294,8 @@ async function logout() {
 }
 
 :deep(.el-menu-item.is-active) {
-  background: linear-gradient(90deg, #2b6ed0, #2f7be5);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  background: var(--brand-primary);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.14);
 }
 
 .menu-dot {
@@ -297,7 +324,7 @@ async function logout() {
   height: 92px;
   padding: 0 34px;
   border-bottom: 1px solid #e6ebf3;
-  background: rgba(255, 255, 255, 0.92);
+  background: #ffffff;
 }
 
 .breadcrumb {
@@ -325,7 +352,7 @@ async function logout() {
   place-items: center;
   border-radius: 11px;
   color: #fff;
-  background: linear-gradient(145deg, #215fc0, #3d8af0);
+  background: var(--brand-primary);
   font-weight: 700;
 }
 
@@ -351,7 +378,7 @@ async function logout() {
 
 .main-content {
   padding: 30px 34px 42px;
-  background: #f4f7fc;
+  background: var(--brand-page-bg);
 }
 </style>
 

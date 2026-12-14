@@ -27,6 +27,7 @@ import com.homeschool.platform.module.file.mapper.FileAttachmentMapper;
 import com.homeschool.platform.module.organization.entity.Student;
 import com.homeschool.platform.module.organization.entity.Teacher;
 import com.homeschool.platform.module.organization.mapper.StudentMapper;
+import com.homeschool.platform.module.notification.service.NotificationEventPublisher;
 import com.homeschool.platform.security.UserPrincipal;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -50,6 +51,7 @@ public class AssignmentService {
     private final FileAttachmentMapper attachmentMapper;
     private final FileAttachmentService attachmentService;
     private final StudentMapper studentMapper;
+    private final NotificationEventPublisher notificationPublisher;
 
     public AssignmentService(
             AssignmentMapper assignmentMapper,
@@ -60,7 +62,8 @@ public class AssignmentService {
             AssignmentOptionService optionService,
             FileAttachmentMapper attachmentMapper,
             FileAttachmentService attachmentService,
-            StudentMapper studentMapper) {
+            StudentMapper studentMapper,
+            NotificationEventPublisher notificationPublisher) {
         this.assignmentMapper = assignmentMapper;
         this.submissionMapper = submissionMapper;
         this.commentMapper = commentMapper;
@@ -70,6 +73,7 @@ public class AssignmentService {
         this.attachmentMapper = attachmentMapper;
         this.attachmentService = attachmentService;
         this.studentMapper = studentMapper;
+        this.notificationPublisher = notificationPublisher;
     }
 
     public PageResponse<AssignmentVO> managePage(
@@ -203,6 +207,7 @@ public class AssignmentService {
         assignment.setStatus("PUBLISHED");
         assignment.setPublishedAt(LocalDateTime.now());
         assignmentMapper.updateById(assignment);
+        notificationPublisher.assignmentPublished(principal.getUserId(), assignment);
     }
 
     @Transactional
@@ -356,6 +361,10 @@ public class AssignmentService {
         submission.setStatus("GRADED");
         submission.setVersion(submission.getVersion() + 1);
         submissionMapper.updateById(submission);
+        notificationPublisher.assignmentGraded(
+                principal.getUserId(),
+                assignment,
+                submission);
     }
 
     @Transactional
@@ -374,6 +383,10 @@ public class AssignmentService {
         submission.setReturnReason(request.reason().trim());
         submission.setVersion(submission.getVersion() + 1);
         submissionMapper.updateById(submission);
+        notificationPublisher.assignmentReturned(
+                principal.getUserId(),
+                assignment,
+                submission);
     }
 
     private void apply(AssignmentSaveRequest request, Assignment assignment) {

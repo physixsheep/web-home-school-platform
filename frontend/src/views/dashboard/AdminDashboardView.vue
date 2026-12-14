@@ -101,9 +101,7 @@ onMounted(loadData)
   padding: 34px 40px;
   border-radius: 18px;
   color: #fff;
-  background:
-    radial-gradient(circle at 90% 4%, rgba(115, 185, 255, 0.55), transparent 35%),
-    linear-gradient(115deg, #0b3678, #1767c9 66%, #3284e7);
+  background: var(--brand-primary-dark);
   box-shadow: 0 18px 40px rgba(22, 76, 156, 0.18);
 }
 
@@ -172,7 +170,7 @@ onMounted(loadData)
 
 .metric-grid strong {
   margin: 7px 0;
-  color: #1d5eb9;
+  color: var(--brand-primary);
   font-size: 31px;
 }
 
@@ -192,7 +190,7 @@ onMounted(loadData)
   padding: 24px 26px;
   border: 1px solid #e7ecf4;
   border-radius: 15px;
-  background: linear-gradient(145deg, #fff, #f5f9ff);
+  background: var(--brand-soft);
 }
 
 .quick-panel h3 {

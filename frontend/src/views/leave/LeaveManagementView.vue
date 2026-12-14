@@ -351,8 +351,8 @@ onMounted(loadData)
   padding: 12px 14px;
   border: 1px solid #dce6f4;
   border-radius: 10px;
-  color: #285da9;
-  background: #f7faff;
+  color: var(--brand-primary);
+  background: var(--brand-soft);
   cursor: pointer;
 }
 

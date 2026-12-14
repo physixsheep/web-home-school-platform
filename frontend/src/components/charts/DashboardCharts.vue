@@ -41,6 +41,10 @@ const axis = {
   splitLine: { lineStyle: { color: '#edf2f8' } },
 }
 
+function themeColor(name: string, fallback: string) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
+}
+
 function renderFirst() {
   if (!firstChart) {
     return
@@ -65,7 +69,13 @@ function renderFirst() {
                 borderWidth: 3,
                 borderRadius: 5,
               },
-              color: ['#2d73d3', '#51a2e8', '#78c8c0', '#e3a34c', '#8a79dc'],
+              color: [
+                themeColor('--brand-primary', '#1f5fbf'),
+                themeColor('--brand-primary-light', '#5b8ed5'),
+                themeColor('--brand-soft-strong', '#dbe9fb'),
+                '#e3a34c',
+                '#8a79dc',
+              ],
             },
           ],
         }
@@ -89,7 +99,10 @@ function renderFirst() {
               data: (props.primary as TeacherClassStat[]).map(
                 (item) => item.studentCount,
               ),
-              itemStyle: { color: '#2d73d3', borderRadius: [7, 7, 2, 2] },
+              itemStyle: {
+                color: themeColor('--brand-primary', '#1f5fbf'),
+                borderRadius: [7, 7, 2, 2],
+              },
             },
             {
               name: '已交作业',
@@ -98,7 +111,10 @@ function renderFirst() {
               data: (props.primary as TeacherClassStat[]).map(
                 (item) => item.submittedCount,
               ),
-              itemStyle: { color: '#6bb9aa', borderRadius: [7, 7, 2, 2] },
+              itemStyle: {
+                color: themeColor('--brand-primary-light', '#5b8ed5'),
+                borderRadius: [7, 7, 2, 2],
+              },
             },
           ],
         }
@@ -111,6 +127,7 @@ function renderSecond() {
   }
   const data = props.secondary
   const option: EChartsCoreOption = {
+    color: [themeColor('--brand-primary', '#1f5fbf')],
     tooltip: { trigger: 'axis' },
     grid: { top: 22, left: 42, right: 18, bottom: 36 },
     xAxis: {
@@ -126,17 +143,7 @@ function renderSecond() {
         data: data.map((item) => item.value),
         itemStyle: {
           borderRadius: [8, 8, 2, 2],
-          color: {
-            type: 'linear',
-            x: 0,
-            y: 0,
-            x2: 0,
-            y2: 1,
-            colorStops: [
-              { offset: 0, color: '#5d9bea' },
-              { offset: 1, color: '#1f60bc' },
-            ],
-          },
+          color: themeColor('--brand-primary', '#1f5fbf'),
         },
       },
     ],

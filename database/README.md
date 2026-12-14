@@ -20,6 +20,7 @@
 | `13_interaction_schema.sql` | 家校留言会话和回复表 |
 | `14_interaction_data.sql` | 家长留言和教师回复测试数据 |
 | `15_operation_log_schema.sql` | 操作日志表 |
+| `16_notification_schema.sql` | 即时通知持久化表 |
 | `init_all.sql` | 一次初始化全部表与测试数据 |
 
 本地初始化顺序：
@@ -47,6 +48,7 @@ mysql --default-character-set=utf8mb4 -u root -p home_school_platform -e "source
 mysql --default-character-set=utf8mb4 -u root -p home_school_platform -e "source database/13_interaction_schema.sql"
 mysql --default-character-set=utf8mb4 -u root -p home_school_platform -e "source database/14_interaction_data.sql"
 mysql --default-character-set=utf8mb4 -u root -p home_school_platform -e "source database/15_operation_log_schema.sql"
+mysql --default-character-set=utf8mb4 -u root -p home_school_platform -e "source database/16_notification_schema.sql"
 ```
 
 测试账号：

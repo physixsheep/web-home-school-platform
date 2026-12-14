@@ -47,7 +47,6 @@ async function submit() {
 <template>
   <main class="login-page">
     <section class="brand-panel">
-      <div class="brand-grid" />
       <div class="brand-content">
         <p class="eyebrow">HOME · SCHOOL · GROWTH</p>
         <h1>让学校的每一次关注<br />都能抵达家庭</h1>
@@ -56,8 +55,6 @@ async function submit() {
           请假、成长档案与家校沟通。
         </p>
       </div>
-      <div class="brand-orbit orbit-one" />
-      <div class="brand-orbit orbit-two" />
     </section>
 
     <section class="form-panel">
@@ -125,20 +122,7 @@ async function submit() {
   overflow: hidden;
   padding: 76px 9vw;
   color: #fff;
-  background:
-    radial-gradient(circle at 18% 14%, rgba(111, 173, 255, 0.5), transparent 30%),
-    linear-gradient(145deg, #0a2f70 0%, #1157bd 55%, #2c7be5 100%);
-}
-
-.brand-grid {
-  position: absolute;
-  inset: 0;
-  opacity: 0.14;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.24) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to bottom, #000, transparent 88%);
+  background: #1759ad;
 }
 
 .brand-content {
@@ -169,28 +153,6 @@ h1 {
   color: rgba(255, 255, 255, 0.82);
   font-size: 17px;
   line-height: 1.9;
-}
-
-.brand-orbit {
-  position: absolute;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-}
-
-.orbit-one {
-  right: -190px;
-  bottom: -250px;
-  width: 620px;
-  height: 620px;
-}
-
-.orbit-two {
-  right: -40px;
-  bottom: -90px;
-  width: 300px;
-  height: 300px;
-  border-width: 42px;
-  opacity: 0.3;
 }
 
 .form-panel {
@@ -256,8 +218,8 @@ h2 {
   margin-top: 8px;
   border: 0;
   border-radius: 10px;
-  background: linear-gradient(105deg, #1554b2, #2d7ee8);
-  box-shadow: 0 12px 24px rgba(36, 103, 196, 0.24);
+  background: #1f5fbf;
+  box-shadow: 0 8px 18px rgba(31, 95, 191, 0.18);
   font-size: 16px;
   font-weight: 700;
 }

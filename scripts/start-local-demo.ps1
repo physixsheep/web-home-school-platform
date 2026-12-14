@@ -192,6 +192,8 @@ if (-not $frontendReady) {
 
 $state = @{
     runtimeRoot = $runtimeRoot
+    apiPort = $apiPort
+    frontendPort = $frontendPort
     mysqlPort = $mysqlPort
     mysqlPid = if ($mysqlProcess) { $mysqlProcess.Id } else { $null }
     backendPid = if ($backendProcess) { $backendProcess.Id } else { $null }

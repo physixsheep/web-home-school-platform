@@ -144,9 +144,7 @@ onMounted(loadData)
   padding: 34px 40px;
   border-radius: 18px;
   color: #fff;
-  background:
-    radial-gradient(circle at 90% 5%, rgba(116, 188, 255, 0.5), transparent 35%),
-    linear-gradient(115deg, #0d397f, #1e6bce 68%, #3988e6);
+  background: var(--brand-primary-dark);
   box-shadow: 0 18px 38px rgba(23, 80, 157, 0.18);
 }
 
@@ -230,7 +228,7 @@ onMounted(loadData)
 
 .todo-grid strong {
   margin: 7px 0;
-  color: #1d5eb9;
+  color: var(--brand-primary);
   font-size: 32px;
 }
 
@@ -271,14 +269,14 @@ onMounted(loadData)
 .score-value {
   display: block;
   margin: 14px 0;
-  color: #2463b8;
+  color: var(--brand-primary);
   font-size: 38px;
 }
 
 .link-text {
   display: inline-block;
   margin-top: 12px;
-  color: #2463b8;
+  color: var(--brand-primary);
   font-size: 12px;
 }
 

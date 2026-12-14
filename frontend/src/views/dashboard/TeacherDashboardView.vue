@@ -115,9 +115,7 @@ onMounted(loadData)
   padding: 34px 40px;
   border-radius: 18px;
   color: #fff;
-  background:
-    radial-gradient(circle at 90% 5%, rgba(116, 188, 255, 0.5), transparent 35%),
-    linear-gradient(115deg, #0d397f, #1e6bce 68%, #3988e6);
+  background: var(--brand-primary-dark);
   box-shadow: 0 18px 38px rgba(23, 80, 157, 0.18);
 }
 
@@ -199,7 +197,7 @@ onMounted(loadData)
 
 .metric-grid strong {
   margin-top: 8px;
-  color: #1d5eb9;
+  color: var(--brand-primary);
   font-size: 31px;
 }
 

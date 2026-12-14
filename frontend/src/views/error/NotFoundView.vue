@@ -25,13 +25,11 @@ function goBack() {
   min-height: 100vh;
   place-content: center;
   justify-items: center;
-  background:
-    radial-gradient(circle at 50% 22%, #e3efff, transparent 34%),
-    #f7faff;
+  background: var(--brand-page-bg);
 }
 
 .error-code {
-  color: #1d62c2;
+  color: var(--brand-primary);
   font-size: 112px;
   font-weight: 800;
   letter-spacing: -0.08em;
